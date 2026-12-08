@@ -129,46 +129,41 @@ int main(int argc, char* argv[]) {
                     quit = 1;
                     break;
                 case SDL_KEYDOWN:
-                    if (e.key.repeat == 0) {
-                        switch (e.key.keysym.sym) {
-                            case SDLK_ESCAPE:
-                                quit = 1;
-                                break;
-                            case SDLK_p:
-                                pause = !pause;
-                                break;
-                            case SDLK_r:  // restarts the entire simulation
-                                for (size_t x = 0; x < cells_grid->width; ++x) {
-                                    for (size_t y = 0; y < cells_grid->height; ++y) {
-                                        cells_grid->cell[x][y].is_alive = rand() % 2;
-                                        
-                                        Uint8 color = cells_grid->cell[x][y].is_alive ? 255 : 0;
-                                        cells_grid->cell[x][y].r = color;
-                                        cells_grid->cell[x][y].g = color;
-                                        cells_grid->cell[x][y].b = color;
-                                    }
-                                }
-                                tick = 0;
-                                break;
-                            case SDLK_c:  // "clears" the cells grid - makes every cell dead
-                                for (size_t x = 0; x < cells_grid->width; ++x) {
-                                    for (size_t y = 0; y < cells_grid->height; ++y) {
-                                        cells_grid->cell[x][y].is_alive = 0;
-                                                        
-                                        cells_grid->cell[x][y].r = 0;
-                                        cells_grid->cell[x][y].g = 0;
-                                        cells_grid->cell[x][y].b = 0;
-                                    }
-                                }
-                                tick = 0;
-                                break;
-                            case SDLK_e:
-                                draw_mesh = !draw_mesh;
-                                break;
-                        }
-                    }
-
                     switch (e.key.keysym.sym) {
+                        case SDLK_ESCAPE:
+                            quit = 1;
+                            break;
+                        case SDLK_p:
+                            pause = !pause;
+                            break;
+                        case SDLK_r:  // restarts the entire simulation
+                            for (size_t x = 0; x < cells_grid->width; ++x) {
+                                for (size_t y = 0; y < cells_grid->height; ++y) {
+                                    cells_grid->cell[x][y].is_alive = rand() % 2;
+                                    
+                                    Uint8 color = cells_grid->cell[x][y].is_alive ? 255 : 0;
+                                    cells_grid->cell[x][y].r = color;
+                                    cells_grid->cell[x][y].g = color;
+                                    cells_grid->cell[x][y].b = color;
+                                }
+                            }
+                            tick = 0;
+                            break;
+                        case SDLK_c:  // "clears" the cells grid - makes every cell dead
+                            for (size_t x = 0; x < cells_grid->width; ++x) {
+                                for (size_t y = 0; y < cells_grid->height; ++y) {
+                                    cells_grid->cell[x][y].is_alive = 0;
+                                                    
+                                    cells_grid->cell[x][y].r = 0;
+                                    cells_grid->cell[x][y].g = 0;
+                                    cells_grid->cell[x][y].b = 0;
+                                }
+                            }
+                            tick = 0;
+                            break;
+                        case SDLK_e:
+                            draw_mesh = !draw_mesh;
+                            break;
                         case SDLK_RIGHT:  // speeds up logic calculations
                             logic_delay -= logic_delay > 0u ? 10u : 0u;
                             break;
@@ -176,7 +171,6 @@ int main(int argc, char* argv[]) {
                             logic_delay += logic_delay < 990u ? 10u : 0;
                             break;
                     }
-
                     break;
             }
 
