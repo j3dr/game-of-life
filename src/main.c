@@ -137,16 +137,7 @@ int main(int argc, char* argv[]) {
                             pause = !pause;
                             break;
                         case SDLK_r:  // restarts the entire simulation
-                            for (size_t x = 0; x < cells_grid->width; ++x) {
-                                for (size_t y = 0; y < cells_grid->height; ++y) {
-                                    cells_grid->cell[x][y].is_alive = rand() % 2;
-                                    
-                                    Uint8 color = cells_grid->cell[x][y].is_alive ? 255 : 0;
-                                    cells_grid->cell[x][y].r = color;
-                                    cells_grid->cell[x][y].g = color;
-                                    cells_grid->cell[x][y].b = color;
-                                }
-                            }
+                            CellsGrid_init(cells_grid);
                             tick = 0;
                             break;
                         case SDLK_c:  // "clears" the cells grid - makes every cell dead

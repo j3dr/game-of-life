@@ -28,22 +28,9 @@ CellsGrid* CellsGrid_create(size_t width, size_t height, unsigned int cell_size)
         }
     }
 
-    // Initialize cells
-    for (size_t x = 0; x < width; ++x) {
-        for (size_t y = 0; y < height; ++y) {
-            cell[x][y].pos_x = x * cell_size;
-            cell[x][y].pos_y = y * cell_size;
-            cell[x][y].is_alive = rand() % 2;
-            cell[x][y].alive_neighbours = 0;
-
-            Uint8 color = cell[x][y].is_alive ? 255 : 0;
-            cell[x][y].r = color;
-            cell[x][y].g = color;
-            cell[x][y].b = color;
-        }
-    }
-
     cells_grid->cell = cell;
+
+    CellsGrid_init(cells_grid);
 
     return cells_grid;
 }
@@ -77,6 +64,22 @@ void CellsGrid_draw(CellsGrid* cells_grid, SDL_Renderer* renderer, SDL_Rect* vie
     if (draw_mesh) {
         if (SDL_RenderCopy(renderer, mesh_texture, NULL, NULL) != 0) {
             SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION, "Failed to render mesh\n");
+        }
+    }
+}
+
+void CellsGrid_init(CellsGrid* cells_grid) {
+    for (size_t x = 0; x < cells_grid->width; ++x) {
+        for (size_t y = 0; y < cells_grid->height; ++y) {
+            cells_grid->cell[x][y].pos_x = x * cells_grid->cell_size;
+            cells_grid->cell[x][y].pos_y = y * cells_grid->cell_size;
+            cells_grid->cell[x][y].is_alive = rand() % 2;
+            cells_grid->cell[x][y].alive_neighbours = 0;
+
+            Uint8 color = cells_grid->cell[x][y].is_alive ? 255 : 0;
+            cells_grid->cell[x][y].r = color;
+            cells_grid->cell[x][y].g = color;
+            cells_grid->cell[x][y].b = color;
         }
     }
 }

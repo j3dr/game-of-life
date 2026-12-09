@@ -23,3 +23,6 @@ void CellsGrid_delete(CellsGrid* cells_grid);
 
 // Drawing
 void CellsGrid_draw(CellsGrid* cells_grid, SDL_Renderer* renderer, SDL_Rect* viewport, SDL_Texture* mesh_texture, int draw_mesh);
+
+// Cells initialization
+void CellsGrid_init(CellsGrid* cells_grid);
