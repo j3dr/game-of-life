@@ -83,3 +83,15 @@ void CellsGrid_init(CellsGrid* cells_grid) {
         }
     }
 }
+
+void CellsGrid_clear(CellsGrid* cells_grid) {
+    for (size_t x = 0; x < cells_grid->width; ++x) {
+        for (size_t y = 0; y < cells_grid->height; ++y) {
+            cells_grid->cell[x][y].is_alive = 0;
+                            
+            cells_grid->cell[x][y].r = 0;
+            cells_grid->cell[x][y].g = 0;
+            cells_grid->cell[x][y].b = 0;
+        }
+    }
+}

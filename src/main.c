@@ -141,15 +141,7 @@ int main(int argc, char* argv[]) {
                             tick = 0;
                             break;
                         case SDLK_c:  // "clears" the cells grid - makes every cell dead
-                            for (size_t x = 0; x < cells_grid->width; ++x) {
-                                for (size_t y = 0; y < cells_grid->height; ++y) {
-                                    cells_grid->cell[x][y].is_alive = 0;
-                                                    
-                                    cells_grid->cell[x][y].r = 0;
-                                    cells_grid->cell[x][y].g = 0;
-                                    cells_grid->cell[x][y].b = 0;
-                                }
-                            }
+                            CellsGrid_clear(cells_grid);
                             tick = 0;
                             break;
                         case SDLK_e:

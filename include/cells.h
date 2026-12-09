@@ -26,3 +26,6 @@ void CellsGrid_draw(CellsGrid* cells_grid, SDL_Renderer* renderer, SDL_Rect* vie
 
 // Cells initialization
 void CellsGrid_init(CellsGrid* cells_grid);
+
+// Clearing the CellsGrid from alive cells
+void CellsGrid_clear(CellsGrid* cells_grid);
