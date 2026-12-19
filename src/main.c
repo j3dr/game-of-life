@@ -156,33 +156,10 @@ int main(int argc, char* argv[]) {
                     }
                     break;
             }
-
-            // TODO: move the code for mouse, logic, and FPS to separate functions as well
-
-            // Change hovered cell state (left button - alive, others - dead)
-            int mouse_x, mouse_y;
-            Uint32 mouse_button = SDL_GetMouseState(&mouse_x, &mouse_y);
-            mouse_x /= g_scale;
-            mouse_y /= g_scale;
-            mouse_x -= viewport.x;
-            mouse_y -= viewport.y;
-
-            if (mouse_button > 0) {
-                for (size_t x = 0; x < cells_grid->width; ++x) {
-                    for (size_t y = 0; y < cells_grid->height; ++y) {
-                        if (mouse_x >= cells_grid->cell[x][y].pos_x && (unsigned)mouse_x <= cells_grid->cell[x][y].pos_x + cells_grid->cell_size &&
-                            mouse_y >= cells_grid->cell[x][y].pos_y && (unsigned)mouse_y <= cells_grid->cell[x][y].pos_y + cells_grid->cell_size) {
-                            cells_grid->cell[x][y].is_alive = mouse_button == 1 ? 1 : 0;
-
-                            Uint8 color = cells_grid->cell[x][y].is_alive ? 255 : 0;
-                            cells_grid->cell[x][y].r = color;
-                            cells_grid->cell[x][y].g = color;
-                            cells_grid->cell[x][y].b = color;
-                        }
-                    }
-                }
-            }
+			mouse_update(&viewport, cells_grid);
         }
+
+        // TODO: move the code for logic and FPS to separate functions as well
 
         // Logic
         logic_current_time = SDL_GetTicks64();

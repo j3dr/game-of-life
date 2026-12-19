@@ -2,6 +2,8 @@
 
 #include "SDL2_framerate.h"
 
+#include "../include/cells.h"
+
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
     #define BLACK_HEX 0x000000ff
     #define GRAY_HEX  0x777777ff
@@ -28,3 +30,5 @@ int init_SDL(SDL_Window** window, SDL_Renderer** renderer, FPSmanager* fps_manag
 void close_SDL(SDL_Window* window, SDL_Renderer* renderer);
 
 void clear_screen(SDL_Renderer* renderer, Uint32 color);
+
+void mouse_update();
