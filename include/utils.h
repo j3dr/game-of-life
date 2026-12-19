@@ -31,4 +31,4 @@ void close_SDL(SDL_Window* window, SDL_Renderer* renderer);
 
 void clear_screen(SDL_Renderer* renderer, Uint32 color);
 
-void mouse_update();
+void mouse_update(SDL_Rect* viewport, CellsGrid* cells_grid);
